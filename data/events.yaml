@@ -13,7 +13,7 @@
   format: "hybrid"
   type: "Invited Talk"
   section: "talks"
-  status: "upcoming"
+  status: "past"
   abstract: |
     AI control of general-purpose robots has significant economic and safety implications, yet physical AI safety has received relatively little attention from AI safety researchers. Bear and Kaylene will discuss why they founded PAISI, a nonprofit research lab that aims to raise awareness and lower barriers for researchers entering the field. They’ll cover PAISI’s recent workshop at the Conference on Robot Learning and its work with MIT FutureTech on a Physical AI Risk Index.
 
@@ -33,7 +33,7 @@
   format: "hybrid"
   type: "Invited Talk"
   section: "talks"
-  status: "upcoming"
+  status: "past"
   abstract: |
     Frontier language models can now control real robot arms to complete simple tasks. In Robocurve’s tests, the best score on the RoboDojo-RC Tier 1 manipulation benchmark rose from 20% to 97% in under five months, though the top-scoring system still took six minutes and cost $9.46 per trial. Jay will discuss what these trends could mean for the cost and speed of robot manipulation, how open-source tools such as Inspect Robots can help track progress, and why a model’s safety behaviour can change when it controls a robot directly. The talk will close with a discussion about which kinds of robots may become capable first and what that could mean for robotics labs and manufacturers.
 
