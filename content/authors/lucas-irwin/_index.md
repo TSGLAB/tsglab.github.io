@@ -14,6 +14,9 @@ social:
   - icon: envelope
     icon_pack: fas
     link: 'mailto:lucas.irwin@stcatz.ox.ac.uk'
+  - icon: globe
+    icon_pack: fas
+    link: 'https://aigi.ox.ac.uk/people/lucas-irwin/'
 highlight_name: true
 user_groups:
   - Alumni

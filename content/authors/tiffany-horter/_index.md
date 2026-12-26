@@ -4,7 +4,7 @@ first_name: Tiffany
 last_name: Horter
 superuser: false
 role: PhD Student
-institute: Oxford
+institute: 'Oxford, w/ Niki Trigoni & Andrew Markham'
 institute_rank: 1
 organizations:
   - name: TSG Lab, University of Oxford

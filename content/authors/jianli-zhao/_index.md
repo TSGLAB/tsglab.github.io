@@ -14,6 +14,9 @@ social:
   - icon: envelope
     icon_pack: fas
     link: 'mailto:zhao78740@gmail.com'
+  - icon: globe
+    icon_pack: fas
+    link: 'https://gentlyzhao.github.io/'
 highlight_name: true
 user_groups:
   - Alumni

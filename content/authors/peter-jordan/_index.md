@@ -5,11 +5,11 @@ last_name: Jordan
 superuser: false
 role: Former Research Assistant
 former_position: Research Assistant
-destination: "Researcher, Cadensa Labs"
+destination: "Researcher, Cadenza Labs"
 organizations:
-  - name: "Cadensa Labs"
+  - name: "Cadenza Labs"
     url: ''
-bio: "Former Research Assistant at TSG Lab, University of Oxford. Now: Researcher, Cadensa Labs."
+bio: "Former Research Assistant at TSG Lab, University of Oxford. Now: Researcher, Cadenza Labs."
 social:
   - icon: envelope
     icon_pack: fas
@@ -18,4 +18,4 @@ highlight_name: true
 user_groups:
   - Alumni
 ---
-Former Research Assistant at TSG Lab, University of Oxford. Now: Researcher, Cadensa Labs.
+Former Research Assistant at TSG Lab, University of Oxford. Now: Researcher, Cadenza Labs.

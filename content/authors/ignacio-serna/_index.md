@@ -11,7 +11,7 @@ bio: Independent Researcher affiliated with the Max Planck Institute.
 social:
   - icon: envelope
     icon_pack: fas
-    link: 'mailto:serna@mpib-berln.mpg.de'
+    link: 'mailto:serna@mpib-berlin.mpg.de'
   - icon: globe
     icon_pack: fas
     link: 'https://ignacioserna.github.io'
