@@ -3,17 +3,19 @@ title: Lucas Irwin
 first_name: Lucas
 last_name: Irwin
 superuser: false
-role: PhD Student
+role: Former Visitor/Affiliate
+former_position: Visitor/Affiliate
+destination: "PhD Student at the University of Oxford, supervised by Michael Osborne & Philip Torr"
 organizations:
-  - name: University of Oxford
+  - name: "University of Oxford"
     url: ''
-bio: PhD Student at the University of Oxford, co-supervised with Michael Osborne & Philip Torr.
+bio: "Former Visitor/Affiliate at TSG Lab, University of Oxford. Now: PhD Student at the University of Oxford, supervised by Michael Osborne & Philip Torr."
 social:
   - icon: envelope
     icon_pack: fas
     link: 'mailto:lucas.irwin@stcatz.ox.ac.uk'
 highlight_name: true
 user_groups:
-  - Visitors and Affiliates
+  - Alumni
 ---
-PhD Student at the University of Oxford, co-supervised with Michael Osborne & Philip Torr.
+Former Visitor/Affiliate at TSG Lab, University of Oxford. Now: PhD Student at the University of Oxford, supervised by Michael Osborne & Philip Torr.

@@ -16,8 +16,10 @@ sections:
           - Research Assistants
           - Interns
           - Programme & Group Managers
+          - Visiting Students
+          - Visiting Researchers
+          - Affiliates
           - Alumni
-          - Visitors and Affiliates
     design:
       show_interests: false
       show_role: true

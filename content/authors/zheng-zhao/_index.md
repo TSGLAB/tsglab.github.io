@@ -3,11 +3,13 @@ title: Dr Zheng Zhao
 first_name: Zheng
 last_name: Zhao
 superuser: false
-role: Research Fellow
+role: Former Research Fellow
+former_position: Research Fellow
+destination: "Researcher, Meta"
 organizations:
-  - name: University of Oxford
+  - name: "Meta"
     url: ''
-bio: Research Fellow at the University of Oxford.
+bio: "Former Research Fellow at TSG Lab, University of Oxford. Now: Researcher, Meta."
 social:
   - icon: envelope
     icon_pack: fas
@@ -17,6 +19,6 @@ social:
     link: 'https://zsquaredz.github.io'
 highlight_name: true
 user_groups:
-  - Research Fellows
+  - Alumni
 ---
-Research Fellow at the University of Oxford.
+Former Research Fellow at TSG Lab, University of Oxford. Now: Researcher, Meta.

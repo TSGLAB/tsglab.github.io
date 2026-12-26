@@ -17,6 +17,6 @@ social:
     link: 'https://ignacioserna.github.io'
 highlight_name: true
 user_groups:
-  - Visitors and Affiliates
+  - Visiting Researchers
 ---
 Independent Researcher affiliated with the Max Planck Institute.

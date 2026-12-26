@@ -3,11 +3,13 @@ title: Yang Feng
 first_name: Yang
 last_name: Feng
 superuser: false
-role: Research Intern
+role: Former Research Intern
+former_position: Research Intern
+destination: "PhD Student, Fudan University"
 organizations:
-  - name: TSG Lab, University of Oxford
+  - name: "Fudan University"
     url: ''
-bio: Research Intern at TSG Lab, University of Oxford.
+bio: "Former Research Intern at TSG Lab, University of Oxford. Now: PhD Student, Fudan University."
 social:
   - icon: envelope
     icon_pack: fas
@@ -17,6 +19,6 @@ social:
     link: 'https://yangfeng21.github.io/'
 highlight_name: true
 user_groups:
-  - Interns
+  - Alumni
 ---
-Research Intern at TSG Lab, University of Oxford.
+Former Research Intern at TSG Lab, University of Oxford. Now: PhD Student, Fudan University.

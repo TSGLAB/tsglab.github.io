@@ -3,17 +3,19 @@ title: Peter Jordan
 first_name: Peter
 last_name: Jordan
 superuser: false
-role: Research Assistant
+role: Former Research Assistant
+former_position: Research Assistant
+destination: "Researcher, Cadensa Labs"
 organizations:
-  - name: TSG Lab, University of Oxford
+  - name: "Cadensa Labs"
     url: ''
-bio: Research Assistant at TSG Lab, University of Oxford.
+bio: "Former Research Assistant at TSG Lab, University of Oxford. Now: Researcher, Cadensa Labs."
 social:
   - icon: envelope
     icon_pack: fas
     link: 'mailto:peter.jordan@oxfordmartin.ox.ac.uk'
 highlight_name: true
 user_groups:
-  - Research Assistants
+  - Alumni
 ---
-Research Assistant at TSG Lab, University of Oxford.
+Former Research Assistant at TSG Lab, University of Oxford. Now: Researcher, Cadensa Labs.

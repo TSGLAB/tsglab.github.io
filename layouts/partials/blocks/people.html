@@ -33,6 +33,8 @@
       <li class="people-list-item">
         {{ if $link }}<a href="{{ $link }}" class="people-name-link">{{ end }}{{ $person.Title }}{{ if $link }}</a>{{ end }}
         {{ with $person.Params.institute }}<span class="people-institute">({{ . }})</span>{{ end }}
+        {{/* Alumni: former position at the lab and where they went next */}}
+        {{ with $person.Params.former_position }}<span class="people-alumni-info">– Former {{ . }}{{ with $person.Params.destination }} · Now: {{ . }}{{ end }}</span>{{ end }}
         {{/* Email */}}
         {{ range $person.Params.social }}{{ if eq .icon "envelope" }}
           <a href="{{ .link }}" class="people-social-link">[email]</a>

@@ -3,11 +3,13 @@ title: Sobhan Lotfi
 first_name: Sobhan
 last_name: Lotfi
 superuser: false
-role: Research Intern
+role: Former Research Intern
+former_position: Research Intern
+destination: "Sharif University of Technology"
 organizations:
-  - name: TSG Lab, University of Oxford
+  - name: "Sharif University of Technology"
     url: ''
-bio: Research Intern at TSG Lab, University of Oxford.
+bio: "Former Research Intern at TSG Lab, University of Oxford. Now: Sharif University of Technology."
 social:
   - icon: envelope
     icon_pack: fas
@@ -17,6 +19,6 @@ social:
     link: 'https://sobhan-lotfi.github.io/'
 highlight_name: true
 user_groups:
-  - Interns
+  - Alumni
 ---
-Research Intern at TSG Lab, University of Oxford.
+Former Research Intern at TSG Lab, University of Oxford. Now: Sharif University of Technology.
