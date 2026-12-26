@@ -53,7 +53,7 @@
   format: "hybrid"
   type: "Invited Talk"
   section: "talks"
-  status: "upcoming"
+  status: "past"
   abstract: |
     As scientists increasingly delegate their work to automated systems, questions about authorship, the integrity of scientific evidence, and the priorities of research communities are becoming urgent. Through two case studies, Bálint will explore how the science of automated science can uncover failure modes, advance our understanding of scientific practices, and inform the design of trustworthy research infrastructure.
 
