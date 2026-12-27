@@ -14,10 +14,10 @@ sections:
           - Research Fellows
           - Graduate Students
           - Research Assistants
-          - Interns
           - Programme & Group Managers
-          - Visiting Students
           - Visiting Researchers
+          - Visiting Students
+          - Interns
           - Affiliates
           - Alumni
     design:
