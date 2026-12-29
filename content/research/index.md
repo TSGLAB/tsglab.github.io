@@ -35,7 +35,7 @@ sections:
 
         **How can safety claims be independently verified?**
 
-        We work on evaluations, audits, safety cases and benchmarks with this question in mind. We have examined what it takes to build a rigorous benchmark for AI agents ([Zhu et al., NeurIPS 2025](https://arxiv.org/abs/2507.02825)), and tested agents in less familiar professional software, where the best one completed 28.2% of tasks and non-expert people completed over 80% ([Vysotskyi et al., ICLR 2027](https://arxiv.org/abs/2606.14397)). Our research agenda on interpretability-driven auditing and control ([Barez, 2026](https://aigi.ox.ac.uk/publications/automated-interpretability-driven-model-auditing-and-control-a-research-agenda/)) sets out how evidence from inside a model might also help assess and correct its behaviour.
+        We work on evaluations, audits, safety cases and benchmarks with this question in mind. We have examined what it takes to build a rigorous benchmark for AI agents ([Zhu et al., NeurIPS 2025](https://arxiv.org/abs/2507.02825)). Our research agenda on interpretability-driven auditing and control ([Barez, 2026](https://aigi.ox.ac.uk/publications/automated-interpretability-driven-model-auditing-and-control-a-research-agenda/)) sets out how evidence from inside a model might also help assess and correct its behaviour.
 
         Technical evidence has to be usable by the people making decisions about deployment. We study how independent scrutiny could work in practice, including where international cooperation may be possible even between countries that disagree on other political matters ([Bucknall et al., FAccT 2025](https://arxiv.org/abs/2504.12914)).
 
