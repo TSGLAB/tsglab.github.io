@@ -1,0 +1,8 @@
+{{/* Author line: lab members link to their profile. `pub_authors` is used instead of
+     `authors` because `authors` is a taxonomy and would create a page per byline. */}}
+{{- $members := partialCached "member_links.html" . -}}
+{{- range $i, $a := .Params.pub_authors -}}
+  {{- if $i }}, {{ end -}}
+  {{- $url := index $members (replaceRE `[*†‡]+$` "" $a) -}}
+  {{- if $url -}}<a class="pub-member" href="{{ $url }}">{{ $a }}</a>{{- else -}}{{ $a }}{{- end -}}
+{{- end -}}

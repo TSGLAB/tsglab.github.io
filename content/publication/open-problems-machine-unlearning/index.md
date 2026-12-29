@@ -1,7 +1,7 @@
 ---
 title: "Open Problems in Machine Unlearning for AI Safety"
 date: 2025-01-01
-authors:
+pub_authors:
   - "F. Barez"
   - "T. Fu"
   - "A. Prabhu"
@@ -24,6 +24,7 @@ authors:
 publication_types: ["article"]
 publication: "Under Review"
 pub_type: "Preprint"
+paper_url: "https://arxiv.org/abs/2501.04952"
 abstract: ""
 tags:
   - AI Safety and Alignment

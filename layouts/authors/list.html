@@ -3,7 +3,7 @@
 {{/* ── Author profile page ──────────────────────────────────────────────────
      Shows: profile card · publications by this author · upcoming events
      Publications are matched by the author's last_name against the free-text
-     authors[] field used in each publication's frontmatter.
+     pub_authors[] field used in each publication's frontmatter.
   ──────────────────────────────────────────────────────────────────────────── */}}
 
 {{ if not .File }}
@@ -51,7 +51,7 @@
       {{- range $allPubs -}}
         {{- $pub   := . -}}
         {{- $match := false -}}
-        {{- range $pub.Params.authors -}}
+        {{- range $pub.Params.pub_authors -}}
           {{/* Drop equal-contribution / corresponding-author markers */}}
           {{- if in $names (replaceRE `[*†‡]+$` "" .) -}}{{- $match = true -}}{{- end -}}
         {{- end -}}
@@ -64,7 +64,7 @@
         <ul>
           {{- range sort $authorPubs ".Date" "desc" -}}
           <li>
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            <a href="{{ .Params.paper_url | default .RelPermalink }}">{{ .Title }}</a>
             {{- with .Params.pub_type -}}<span class="pub-type-badge ml-1">{{ . }}</span>{{- end -}}
           </li>
           {{- end -}}
@@ -79,7 +79,7 @@
       {{- $upcoming := slice -}}
       {{- $past     := slice -}}
       {{- range $events -}}
-        {{- if eq .status "upcoming" -}}{{- $upcoming = $upcoming | append . -}}
+        {{- if and (eq .status "upcoming") (ge .date (now.Format "2006-01-02")) -}}{{- $upcoming = $upcoming | append . -}}
         {{- else -}}{{- $past = $past | append . -}}
         {{- end -}}
       {{- end -}}

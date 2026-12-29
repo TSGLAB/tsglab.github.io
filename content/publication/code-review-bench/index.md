@@ -1,7 +1,7 @@
 ---
 title: "Code Review Bench: An Automated Benchmark for Evaluating the Software Factory"
 date: 2026-10-01
-authors:
+pub_authors:
   - "A. Zhang"
   - "N.F. Oozeer"
   - "A. Zverianskii"
@@ -17,6 +17,8 @@ authors:
 publication_types: ["paper-conference"]
 publication: "NeurIPS 2026"
 pub_type: "Conference"
+paper_url: "https://arxiv.org/abs/2611.26942"
+project_url: "https://codereview.withmartian.com"
 abstract: ""
 tags:
   - Technical AI Governance

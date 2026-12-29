@@ -43,7 +43,7 @@
         <a href="{{ $taig }}" target="_blank" rel="noopener">TAIG studentships</a>, Clarendon and
         Rhodes scholarships, external scholarships, and support from your employer. We sometimes
         have funding for specific doctoral projects, which we advertise on our
-        <a href="{{ "vacancies" | relURL }}">Vacancies page</a>.</p>
+        <a href="{{ "vacancies" | relURL }}">Join Us page</a>.</p>
         <p>We often try to work with prospective students on a small research project over two to
         three months to get a sense of how well we work together. If this interests you, please
         reach out early. This is not a requirement for applying.</p>
@@ -73,7 +73,7 @@
           <code class="subject-code">[TSG-POSTDOC]</code>
         </div>
         <p>We advertise funded postdoctoral positions on our
-        <a href="{{ "vacancies" | relURL }}">Vacancies page</a>, including those supported by the
+        <a href="{{ "vacancies" | relURL }}">Join Us page</a>, including those supported by the
         Technical AI Governance Programme.</p>
         <p>If there is no suitable position advertised, you are still welcome to write to us about
         research you would like to pursue here. Please include:</p>
@@ -134,7 +134,7 @@
         <p>We welcome enquiries from current Oxford undergraduate and master's students about
         final-year projects, Part IV projects, MSc dissertations, internships, reading groups, and
         smaller research projects alongside their degree.</p>
-        <p>Please check our <a href="{{ "vacancies" | relURL }}">Vacancies page</a> first, as some
+        <p>Please check our <a href="{{ "vacancies" | relURL }}">Join Us page</a> first, as some
         projects are advertised there.</p>
         <p>Write from your Oxford email address and include:</p>
         <ul>
@@ -186,13 +186,11 @@
           <span class="cta-code-label">Subject line</span>
           <code class="subject-code">[TSG-FUND]</code>
         </div>
-        <p>Support gives our researchers and students time, computing resources, and the freedom
-        to work independently on consequential problems. We welcome conversations with
+        <p>Independent research requires time, computing resources and the freedom to pursue
+        difficult questions. We welcome conversations with
         individuals, foundations, and institutions interested in supporting a particular research
         area or the wider work of the Lab.</p>
-        <p>Please use the <a href="{{ "/" | relURL }}#support">support form on our homepage</a>
-        for an initial enquiry, or email us using the subject-line code above.</p>
-        <p>Please include:</p>
+        <p>Please email us using the subject-line code above, and include:</p>
         <ul>
           <li>Your name and, if representing an organisation, its name and your role</li>
           <li>Any research area you are particularly interested in supporting</li>
@@ -233,11 +231,12 @@
         <span class="cta-chevron" aria-hidden="true">›</span>
       </button>
       <div class="cta-body" hidden>
+        <div class="cta-code-row">
+          <span class="cta-code-label">Subject line</span>
+          <code class="subject-code">[TSG-GENERAL]</code>
+        </div>
         <p>If your enquiry does not fit one of the categories above, briefly tell us what you
         would like to discuss and include any relevant deadline.</p>
-        <p>To show that you have read this page, please visit Claude Shannon's Wikipedia page,
-        find the passage about his interest in unicycles, and include a short phrase from it in
-        your email's subject line.</p>
       </div>
     </div>
 
@@ -298,7 +297,7 @@
   });
 
   // Deep links (e.g. /contact/#cta-fund from the homepage support button, or the
-  // cross-links on the Vacancies page) must open the section they point at --
+  // cross-links on the Join Us page) must open the section they point at --
   // otherwise the reader lands on a collapsed row and sees nothing.
   function openFromHash() {
     var id = (window.location.hash || '').replace(/^#/, '');

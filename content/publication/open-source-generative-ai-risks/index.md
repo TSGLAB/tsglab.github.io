@@ -1,7 +1,7 @@
 ---
 title: "Position: Near to Mid-Term Risks and Opportunities of Open-Source Generative AI"
 date: 2024-07-01
-authors:
+pub_authors:
   - "F. Eiras"
   - "A. Petrov"
   - "B. Vidgen"
@@ -13,6 +13,7 @@ authors:
 publication_types: ["paper-conference"]
 publication: "ICML 2024"
 pub_type: "Conference"
+paper_url: "https://arxiv.org/abs/2404.17047"
 abstract: ""
 tags:
   - Technical AI Governance

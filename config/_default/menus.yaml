@@ -9,13 +9,16 @@ main:
   - name: People
     url: people
     weight: 30
+  - name: Teaching
+    url: teaching
+    weight: 35
   - name: Media
     url: media
     weight: 40
   - name: Events
     url: event
     weight: 50
-  - name: Vacancies
+  - name: Join Us
     url: vacancies
     weight: 60
   - name: Contact

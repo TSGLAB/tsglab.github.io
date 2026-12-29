@@ -1,7 +1,7 @@
 ---
 title: "Context Matters: Analyzing the Generalizability of Linear Probing and Steering Across Diverse Scenarios"
 date: 2025-12-01
-authors:
+pub_authors:
   - "I. Agarwal"
   - "S. Navani"
   - "F. Barez"

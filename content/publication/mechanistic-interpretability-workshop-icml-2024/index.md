@@ -1,7 +1,7 @@
 ---
 title: "Mechanistic Interpretability Workshop at ICML 2024"
 date: 2024-07-01
-authors:
+pub_authors:
   - "F. Barez"
   - "M. Geva"
   - "L. Chan"

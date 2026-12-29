@@ -1,20 +1,5 @@
 {{- define "main" -}}
 
-{{/* TSG Lab members—matched against authors[] in publication frontmatter */}}
-{{ $tsgMembers := slice
-  "Fazl Barez" "F. Barez" "F. Barez*" "F. Barez†"
-  "Robert Trager" "R. Trager"
-  "Isaac Friend" "I. Friend"
-  "Lucy Farnik" "L. Farnik"
-  "Lucas Irwin" "L. Irwin"
-  "Elias Kempf" "E. Kempf"
-  "Yu Zhao" "Y. Zhao"
-  "Peter Jordan" "P. Jordan"
-  "Keir Reid" "K. Reid"
-  "Tung-Yu Wu" "Tung-Yu (Tony) Wu" "T.-Y. Wu"
-  "Gabriele Dominici" "G. Dominici"
-}}
-
 {{ $pubs := .Pages.ByDate.Reverse }}
 
 <div class="universal-wrapper">
@@ -86,16 +71,17 @@
         {{/* Line 1: venue badge + title */}}
         <div class="pub-row">
           <span class="pub-venue-tag" title="{{ $venue }}">{{ $venueDisplay }}</span>
-          <span class="pub-title-text">{{ .Title }}</span>
+          <a class="pub-title-text" href="{{ .Params.paper_url | default .RelPermalink }}"{{ if .Params.paper_url }} target="_blank" rel="noopener"{{ end }}>{{ .Title }}</a>
         </div>
 
-        {{/* Line 2: authors—TSG members bolded */}}
+        {{/* Line 2: authors, lab members linked to their profiles */}}
         <div class="pub-authors">
-          {{- range $i, $a := .Params.authors -}}
-            {{- if $i }}, {{ end -}}
-            {{- if in $tsgMembers $a -}}<strong class="pub-member">{{ $a }}</strong>{{- else -}}{{ $a }}{{- end -}}
-          {{- end -}}
+          {{ partial "pub_authors.html" . }}
         </div>
+
+        {{ if or .Params.paper_url .Params.code_url .Params.project_url }}
+        <div class="pub-links">{{ partial "pub_links.html" . }}</div>
+        {{ end }}
 
       </div>
 

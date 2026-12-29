@@ -1,7 +1,7 @@
 ---
 title: "Do Sparse Autoencoders Generalize? A Case Study of Answerability"
 date: 2025-07-01
-authors:
+pub_authors:
   - "L. Heindrich"
   - "P. Torr"
   - "F. Barez"
@@ -9,6 +9,7 @@ authors:
 publication_types: ["paper-conference"]
 publication: "ICML 2025 Workshop"
 pub_type: "Workshop"
+paper_url: "https://arxiv.org/abs/2502.19964"
 abstract: ""
 tags:
   - Interpretability

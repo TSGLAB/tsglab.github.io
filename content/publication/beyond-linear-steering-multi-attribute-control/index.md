@@ -1,7 +1,7 @@
 ---
 title: "Beyond Linear Steering: Unified Multi-Attribute Control for Language Models"
 date: 2025-11-01
-authors:
+pub_authors:
   - "N. Oozeer"
   - "L. Marks"
   - "F. Barez"
@@ -9,6 +9,7 @@ authors:
 publication_types: ["paper-conference"]
 publication: "EMNLP 2025"
 pub_type: "Conference"
+paper_url: "https://arxiv.org/abs/2505.24535"
 abstract: ""
 tags:
   - Interpretability

@@ -1,7 +1,7 @@
 ---
 title: "HACK: Hallucinations Along Certainty and Knowledge Axes"
 date: 2025-10-01
-authors:
+pub_authors:
   - "A. Simhi"
   - "J. Herzig"
   - "I. Itzhak"
@@ -13,6 +13,7 @@ authors:
 publication_types: ["article"]
 publication: "arXiv:2510.24222"
 pub_type: "Preprint"
+paper_url: "https://arxiv.org/abs/2510.24222"
 abstract: ""
 tags:
   - AI Safety and Alignment

@@ -1,0 +1,13 @@
+# The four research questions, shown on the homepage. `anchor` is the heading on /research/.
+- question: "How do AI systems work?"
+  area: "Mechanistic Interpretability"
+  anchor: "mechanistic-interpretability"
+- question: "When and why do they fail?"
+  area: "AI Safety and Alignment"
+  anchor: "ai-safety-and-alignment"
+- question: "Who can independently verify a developer's safety claims?"
+  area: "Technical AI Governance"
+  anchor: "technical-ai-governance"
+- question: "What happens when we hand over increasingly consequential decisions?"
+  area: "AI and Society"
+  anchor: "ai-and-society"

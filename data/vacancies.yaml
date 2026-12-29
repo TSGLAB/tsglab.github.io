@@ -1,0 +1,37 @@
+# Research positions on the Join Us page. Set `closes` (with time zone) and `apply_url`;
+# the post moves to "Closed positions" by itself once that time has passed. A post
+# without `closes` is treated as closed.
+
+- title: "Senior Researcher in Interpretability and AI Safety"
+  closes: "2026-09-22T12:00:00+01:00"
+  apply_url: "https://my.corehr.com/pls/uoxrecruit/erq_jobspec_version_4.display_form?p_company=10&p_refresh_search=Y&p_display_in_irish=N&p_process_type=&p_form_profile_detail=&p_applicant_no=&p_internal_external=E&p_recruitment_id=188495&p_display_apply_ind=Y"
+  details:
+    - { label: "Grade and salary", value: "Research Grade 8, £49,119–£58,265 per year" }
+    - { label: "Contract", value: "Fixed term, 1 year, with possibility of extension for a further year" }
+    - { label: "Closing date", value: "22 September 2026 at 12 noon" }
+    - { label: "Location", value: "Central Oxford, Department of Engineering Science" }
+    - { label: "Vacancy ID", value: "188495" }
+  description: |
+    This role researches interpretability, evaluations and AI safety for continuously learning systems: how to evaluate systems whose behaviour keeps changing, and how to tell from the inside whether the structures behind their capabilities and safety properties hold up.
+
+- title: "Research Assistants in Continual and Automated Interpretability (2 posts)"
+  details:
+    - { label: "Duration", value: "6 months" }
+    - { label: "Location", value: "Oxford, in person. Remote arrangements may be considered in exceptional cases." }
+    - { label: "Start date", value: "As soon as possible" }
+    - { label: "Principal investigator", value: "[Fazl Barez](https://fazlbarez.com)" }
+  description: |
+    AI systems can change after deployment through in-context learning, memory, continued training, or other forms of adaptation. Most interpretability methods, however, analyse a fixed model at a single point in time.
+
+    This project developed tools for studying how internal representations and circuits change as a model learns from experience.
+
+- title: "Postdoctoral Researcher in AI and Risk, Oxford Martin AI Governance Initiative"
+  closes: "2026-04-08T12:00:00+01:00"
+  details:
+    - { label: "Grade and salary", value: "Grade 8, £49,119–£58,265 per year" }
+    - { label: "Contract", value: "2 years, fixed term" }
+    - { label: "Closing date", value: "8 April 2026 at 12 noon BST" }
+    - { label: "Location", value: "Oxford Martin School, 34 Broad Street, Oxford OX1 3BD" }
+    - { label: "Vacancy ID", value: "185217" }
+  description: |
+    This position focused on AI risk, governance, and the societal effects of advanced AI systems. The postholder was expected to conduct academic research alongside policy-facing work with policymakers and international organisations.

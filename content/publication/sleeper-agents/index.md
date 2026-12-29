@@ -1,7 +1,7 @@
 ---
 title: "Sleeper Agents: Training Deceptive LLMs That Persist Through Safety Training"
 date: 2024-01-01
-authors:
+pub_authors:
   - "E. Hubinger"
   - "C. Denison"
   - "J. Mu"
@@ -13,6 +13,7 @@ authors:
 publication_types: ["article"]
 publication: "arXiv:2401.05566"
 pub_type: "Preprint"
+paper_url: "https://arxiv.org/abs/2401.05566"
 abstract: ""
 tags:
   - AI Safety and Alignment

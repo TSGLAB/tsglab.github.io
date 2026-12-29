@@ -1,7 +1,7 @@
 ---
 title: "Towards Understanding Subliminal Learning: When and How Hidden Biases Transfer"
 date: 2026-04-01
-authors:
+pub_authors:
   - "S. Schrodi"
   - "E. Kempf"
   - "F. Barez"
@@ -9,6 +9,7 @@ authors:
 publication_types: ["paper-conference"]
 publication: "ICLR 2026"
 pub_type: "Conference"
+paper_url: "https://arxiv.org/abs/2509.23886"
 abstract: ""
 tags:
   - Interpretability

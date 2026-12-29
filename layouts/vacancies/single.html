@@ -1,203 +1,104 @@
 {{- define "main" -}}
 
-{{- $ra_apply := "https://docs.google.com/forms/d/e/1FAIpQLSf6qr8cZxJhDM_1VRMbQe1o4GWJD-PE3JI31cymyrP7LZlPMw/viewform" -}}
-{{- $senior_researcher_apply := "https://my.corehr.com/pls/uoxrecruit/erq_jobspec_version_4.display_form?p_company=10&p_refresh_search=Y&p_display_in_irish=N&p_process_type=&p_form_profile_detail=&p_applicant_no=&p_internal_external=E&p_recruitment_id=188495&p_display_apply_ind=Y" -}}
 {{- $taig := "https://aigi.ox.ac.uk/technical-ai-governance-programme/" -}}
+{{- $taig_apply := "https://aigi.ox.ac.uk/studentships/how-to-apply/" -}}
 
 <div class="universal-wrapper">
 <div class="vac-page">
 
   <p class="vac-intro">
-    Current vacancies and routes for doctoral study, fellowships, research visits, and student
-    projects are listed below. Before contacting us, please read the relevant section of the
+    Research positions, doctoral study, research visits and student projects are listed below.
+    Before contacting us, please read the relevant section of the
     <a href="{{ "contact" | relURL }}" style="white-space:nowrap">Contact page</a>, which explains
     what information to include in your enquiry.
   </p>
 
-  {{/* ── Open positions ──────────────────────────────────────────────────── */}}
-  <section class="vac-section">
-    <h2 class="vac-section-heading">Open positions</h2>
+  {{/* Positions live in data/vacancies.yaml. A post counts as closed once `closes` has
+       passed: at build time here, and in the browser (script at the end of this file)
+       for posts that close between builds. */}}
+  {{ $open := slice }}{{ $closed := slice }}
+  {{ range site.Data.vacancies }}
+    {{ if and .closes (now.Before (time .closes)) }}{{ $open = $open | append . }}{{ else }}{{ $closed = $closed | append . }}{{ end }}
+  {{ end }}
 
-    <div class="job-card">
-      <div class="job-card-header">
-        <span class="job-status-badge">Now Open</span>
-        <h3 class="job-title">Senior Researcher in Interpretability and AI Safety</h3>
-      </div>
-      <div class="job-meta-grid">
-        <div class="job-meta-item">
-          <span class="job-meta-label">Grade and salary</span>
-          <span class="job-meta-value">Research Grade 8, £49,119–£58,265 per year</span>
-        </div>
-        <div class="job-meta-item">
-          <span class="job-meta-label">Contract</span>
-          <span class="job-meta-value">Fixed term, 1 year, with possibility of extension for a further year</span>
-        </div>
-        <div class="job-meta-item job-meta-deadline">
-          <span class="job-meta-label">Closing date</span>
-          <span class="job-meta-value job-deadline">22 September 2026 at 12 noon</span>
-        </div>
-        <div class="job-meta-item">
-          <span class="job-meta-label">Location</span>
-          <span class="job-meta-value">Central Oxford, Department of Engineering Science</span>
-        </div>
-        <div class="job-meta-item">
-          <span class="job-meta-label">Vacancy ID</span>
-          <span class="job-meta-value job-vacancy-id">188495</span>
-        </div>
-        <div class="job-meta-item">
-          <span class="job-meta-label">Contact</span>
-          <span class="job-meta-value"><a href="mailto:fazl.barez@eng.ox.ac.uk">fazl.barez@eng.ox.ac.uk</a></span>
-        </div>
-      </div>
-      <p class="job-description">
-        This role researches interpretability, evaluations, and AI safety for continuously
-        learning systems: evaluating systems whose behaviour keeps moving, and tracking, from the
-        inside, whether the structures that carry their capabilities and safety properties hold up
-        under change.
-      </p>
-      <p class="job-description">
-        We are looking for candidates with:
-      </p>
-      <ul class="job-criteria">
-        <li>A PhD in machine learning, computer science, or a related field, with several years of professional experience</li>
-        <li>A research background in at least one of: mechanistic or representational interpretability; model evaluation and benchmarking; continual or lifelong learning; or AI safety (alignment, scalable oversight, adversarial robustness)</li>
-        <li>A strong publication record at venues including NeurIPS, ICML, ICLR, ACL, EMNLP, or established AI safety forums</li>
-        <li>The ability to design and execute large-scale foundation model experiments</li>
-      </ul>
-      <p class="job-description">
-        Applications require a covering letter with a statement of research interests, a CV, and
-        two referees' details, submitted online.
-      </p>
-      <a class="job-apply-btn" href="{{ $senior_researcher_apply }}" target="_blank" rel="noopener">Apply →</a>
-    </div>
+  <section class="vac-section" id="open-positions">
+    <h2 class="vac-section-heading">Open research positions</h2>
+    {{ range $open }}{{ partial "job_card.html" (dict "job" . "open" true) }}{{ end }}
+    <p class="vac-none"{{ if $open }} hidden{{ end }}>There are no open positions at the moment. New posts are advertised here.</p>
   </section>
 
-  {{/* ── Closed positions ────────────────────────────────────────────────── */}}
+  {{ if $closed }}
   <section class="vac-section">
     <details class="vac-closed-details">
-    <summary class="vac-section-heading vac-closed-summary">Closed positions</summary>
-
-    <div class="job-card">
-      <div class="job-card-header">
-        <span class="job-status-badge job-status-closed">Closed</span>
-        <h3 class="job-title">Research Assistants in Continual and Automated Interpretability (2 posts)</h3>
-      </div>
-      <div class="job-meta-grid">
-        <div class="job-meta-item">
-          <span class="job-meta-label">Duration</span>
-          <span class="job-meta-value">6 months</span>
-        </div>
-        <div class="job-meta-item">
-          <span class="job-meta-label">Location</span>
-          <span class="job-meta-value">Oxford, in person. Remote arrangements may be considered in exceptional cases.</span>
-        </div>
-        <div class="job-meta-item">
-          <span class="job-meta-label">Start date</span>
-          <span class="job-meta-value">As soon as possible</span>
-        </div>
-        <div class="job-meta-item">
-          <span class="job-meta-label">Principal investigator</span>
-          <span class="job-meta-value"><a href="https://fazlbarez.com" target="_blank" rel="noopener">Fazl Barez</a></span>
-        </div>
-      </div>
-      <p class="job-description">
-        AI systems can change after deployment through in-context learning, memory, continued
-        training, or other forms of adaptation. Most interpretability methods, however, analyse a
-        fixed model at a single point in time.
-      </p>
-      <p class="job-description">
-        This project developed tools for studying how internal representations and circuits
-        change as a model learns from experience.
-      </p>
-    </div>
-
-    <div class="job-card">
-      <div class="job-card-header">
-        <span class="job-status-badge job-status-closed">Closed</span>
-        <h3 class="job-title">Postdoctoral Researcher in AI and Risk, Oxford Martin AI Governance Initiative</h3>
-      </div>
-      <div class="job-meta-grid">
-        <div class="job-meta-item">
-          <span class="job-meta-label">Grade and salary</span>
-          <span class="job-meta-value">Grade 8, £49,119–£58,265 per year</span>
-        </div>
-        <div class="job-meta-item">
-          <span class="job-meta-label">Contract</span>
-          <span class="job-meta-value">2 years, fixed term</span>
-        </div>
-        <div class="job-meta-item job-meta-deadline">
-          <span class="job-meta-label">Closing date</span>
-          <span class="job-meta-value job-deadline">8 April 2026 at 12 noon BST</span>
-        </div>
-        <div class="job-meta-item">
-          <span class="job-meta-label">Location</span>
-          <span class="job-meta-value">Oxford Martin School, 34 Broad Street, Oxford OX1 3BD</span>
-        </div>
-        <div class="job-meta-item">
-          <span class="job-meta-label">Vacancy ID</span>
-          <span class="job-meta-value job-vacancy-id">185217</span>
-        </div>
-        <div class="job-meta-item">
-          <span class="job-meta-label">Contact</span>
-          <span class="job-meta-value"><a href="mailto:recruitment@oxfordmartin.ox.ac.uk">recruitment@oxfordmartin.ox.ac.uk</a></span>
-        </div>
-      </div>
-      <p class="job-description">
-        This position focused on AI risk, governance, and the societal effects of advanced AI
-        systems. The postholder was expected to conduct academic research alongside policy-facing
-        work with policymakers and international organisations.
-      </p>
-    </div>
+      <summary class="vac-section-heading vac-closed-summary">Closed positions</summary>
+      {{ range $closed }}{{ partial "job_card.html" (dict "job" . "open" false) }}{{ end }}
     </details>
   </section>
+  {{ end }}
 
-  {{/* ── TAIG ────────────────────────────────────────────────────────────── */}}
-  <section class="vac-section vac-taig-box">
-    <h2 class="vac-section-heading">TAIG studentships and fellowships</h2>
-    <p>
-      The <strong>Technical AI Governance Programme</strong> provides funding for doctoral and
-      postdoctoral research at the intersection of technical AI safety and governance. Applicants
-      considering a DPhil or postdoctoral position with TSG Lab should review the programme's
-      eligibility requirements and application deadlines. This is particularly important for
-      overseas applicants who require support with university fees.
-    </p>
-    <a class="vac-taig-link" href="{{ $taig }}" target="_blank" rel="noopener">
-      Explore TAIG funding →
-    </a>
-  </section>
-
-  {{/* ── Doctoral study ──────────────────────────────────────────────────── */}}
-  <section class="vac-section">
-    <h2 class="vac-section-heading">Doctoral study</h2>
+  {{/* ── Doctoral study. Dates are for October 2027 entry; update each cycle. ── */}}
+  <section class="vac-section" id="dphil">
+    <h2 class="vac-section-heading">DPhil opportunities</h2>
     <p class="vac-section-intro">
-      TSG Lab supervises DPhil students admitted through the following Oxford programmes:
+      TSG Lab supervises DPhil students admitted through the programmes below. We can also
+      supervise students admitted through other Oxford CDTs and departments where the research is
+      a good fit. Dates are for October 2027 entry.
+    </p>
+
+    <h3 class="vac-subheading">Admissions deadlines</h3>
+    <ul class="vac-programme-list">
+      <li>
+        <a class="vac-programme-name" href="https://www.ox.ac.uk/admissions/graduate/courses/cdt-autonomous-intelligent-machines-and-systems" target="_blank" rel="noopener">AIMS CDT</a>
+        <span class="vac-programme-deadline">27 January 2027, 12 noon UK time</span>
+      </li>
+      <li>
+        <a class="vac-programme-name" href="https://www.ox.ac.uk/admissions/graduate/courses/dphil-engineering-science" target="_blank" rel="noopener">DPhil in Engineering Science</a>
+        <span class="vac-programme-deadline">See the course page</span>
+      </li>
+      <li>
+        <a class="vac-programme-name" href="https://www.ox.ac.uk/admissions/graduate/courses/dphil-computer-science" target="_blank" rel="noopener">DPhil in Computer Science</a>
+        <span class="vac-programme-deadline">See the course page</span>
+      </li>
+    </ul>
+
+    <h3 class="vac-subheading">Funding deadlines: TAIG studentships</h3>
+    <p class="vac-section-intro">
+      The <a href="{{ $taig }}" target="_blank" rel="noopener">Technical AI Governance Programme</a>
+      funds doctoral research between technical AI safety and governance. This matters most for
+      overseas applicants who need support with University fees. Applications, including
+      references, must be complete by the deadline.
     </p>
     <ul class="vac-programme-list">
       <li>
-        <span class="vac-programme-name">DPhil in Engineering Science</span>
-        <span class="vac-programme-deadline">Application deadline usually in early December</span>
+        <span class="vac-programme-name">Through the AIMS CDT</span>
+        <span class="vac-programme-deadline">27 January 2027, 12 noon UK time</span>
       </li>
       <li>
-        <span class="vac-programme-name">DPhil in Computer Science</span>
-        <span class="vac-programme-deadline">See the programme page for the relevant deadline</span>
+        <span class="vac-programme-name">Direct DPhil, second round</span>
+        <span class="vac-programme-deadline">2 March 2027, 12 noon UK time, if studentships remain</span>
       </li>
       <li>
-        <span class="vac-programme-name">AIMS CDT</span>
-        <span class="vac-programme-deadline">Application deadline usually in mid-January</span>
+        <span class="vac-programme-name">Direct DPhil, first round</span>
+        <span class="vac-programme-deadline">Closed 2 December 2026</span>
       </li>
     </ul>
-    <p>
-      We can also supervise students admitted through other Oxford CDTs and departments where the
-      research is a good fit.
-    </p>
-    <p>
-      TAIG studentships may fund students admitted through any of these routes. Funding and
-      admissions requirements vary, so applicants should check the relevant programme and funding
-      pages for the year in which they intend to apply.
-    </p>
     <p class="vac-crosslink">
-      For guidance on contacting a potential supervisor, see the DPhil applications section of the
-      <a href="{{ "contact" | relURL }}#cta-phd">Contact page →</a>
+      Eligibility and instructions: <a href="{{ $taig_apply }}" target="_blank" rel="noopener">how to apply for a TAIG studentship</a>
+    </p>
+
+    <h3 class="vac-subheading">TSG Lab doctoral projects</h3>
+    <p class="vac-section-intro">
+      Two projects in the Lab are open to TAIG applicants, supervised by Fazl Barez. Full
+      descriptions are on the <a href="{{ $taig_apply }}" target="_blank" rel="noopener">TAIG page</a>.
+    </p>
+    <ul class="vac-other-list">
+      <li>Training Models to Explain Themselves and Other Models</li>
+      <li>Understanding and Controlling the Development of Model Behaviours and Internal Properties</li>
+    </ul>
+    <p class="vac-crosslink">
+      Before contacting a potential supervisor, see the DPhil section of the
+      <a href="{{ "contact" | relURL }}#cta-phd">Contact page</a>. We often work with prospective
+      students on a small project over two to three months first, though this is not required.
     </p>
   </section>
 
@@ -206,7 +107,7 @@
     <h2 class="vac-section-heading">Other opportunities</h2>
     <ul class="vac-other-list">
       <li>
-        <span class="vac-other-role">Research assistant positions</span>
+        <span class="vac-other-role">Research assistants and interns</span>
         Short-term positions are advertised on this page when available.
       </li>
       <li>
@@ -228,5 +129,14 @@
 
 </div>{{/* .vac-page */}}
 </div>{{/* .universal-wrapper */}}
+
+<script>
+document.querySelectorAll('.job-card[data-closes]').forEach(function (card) {
+  if (Date.now() < Date.parse(card.dataset.closes)) return;
+  var section = card.parentNode;
+  card.remove();
+  if (!section.querySelector('.job-card')) section.querySelector('.vac-none').hidden = false;
+});
+</script>
 
 {{- end -}}

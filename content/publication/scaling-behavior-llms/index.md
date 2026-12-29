@@ -1,7 +1,7 @@
 ---
 title: "The Scaling Behavior of Large Language Models"
 date: 2024-07-01
-authors:
+pub_authors:
   - "A. V. Miceli-Barone"
   - "F. Barez"
   - "S. B. Cohen"

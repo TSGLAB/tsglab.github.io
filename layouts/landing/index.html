@@ -1,174 +1,95 @@
 {{- define "main" -}}
+  {{/* Root homepage only (kind=home with type:landing); other landing pages are unaffected.
+       Order: introduction (hero block, content/_index.md), research questions, selected
+       research, lab news, seminars, join us, support. */}}
   {{ partial "landing_page.html" . }}
 
-  {{/* ── Support Our Research ────────────────────────────────────────────── */}}
-  {{/* This file is landing/index.html—used ONLY for the root homepage     */}}
-  {{/* (kind=home with type:landing). It does not affect other landing pages. */}}
-  <section id="support" class="support-section home-section">
-    <div class="container support-container">
+  <div class="container home-container">
 
-      <h2 class="support-heading">Support Our Work</h2>
-
-      <p class="support-body">
-        Support gives our researchers and students time and resources to work on consequential
-        problems. This often can be access to computing resources they need, and the freedom to
-        work independently.
-      </p>
-
-      <div class="support-btn-row">
-        <button
-          class="support-toggle-btn"
-          aria-expanded="false"
-          aria-controls="support-form-wrap"
-          onclick="tsgSupportToggle(this)"
-        >Submit a support enquiry</button>
+    <section class="home-block" aria-labelledby="home-questions">
+      <h2 id="home-questions" class="home-heading">Our research questions</h2>
+      <div class="question-grid">
+        {{ range site.Data.questions }}
+        <a class="question-card" href="{{ "research/" | relURL }}#{{ .anchor }}">
+          <span class="question-text">{{ .question }}</span>
+          <span class="question-area">{{ .area }}</span>
+        </a>
+        {{ end }}
       </div>
+    </section>
 
-      <div id="support-form-wrap" class="support-form-wrap" aria-hidden="true">
-
-        <!-- TODO: Replace REPLACE_WITH_YOUR_ID with your Formspree form ID.
-             Sign up free at formspree.io, create a form, and paste the ID here. -->
-        <form
-          id="support-form"
-          class="support-form"
-          action="https://formspree.io/f/REPLACE_WITH_YOUR_ID"
-          method="POST"
-          novalidate
-        >
-
-          <div class="sf-row">
-            <label for="sf-name" class="sf-label">Name <span aria-hidden="true">*</span></label>
-            <input id="sf-name" type="text" name="name" class="sf-input"
-              required autocomplete="name" placeholder="Your name" />
+    <section class="home-block" aria-labelledby="home-featured">
+      <h2 id="home-featured" class="home-heading">Selected research</h2>
+      <div class="featured-grid">
+        {{ range site.Data.featured }}
+        <article class="featured-card">
+          {{ $main := (index .links 0).url }}
+          <div class="featured-figure">
+            {{ if .image }}
+              {{ $img := resources.Get (printf "media/featured/%s" .image) }}
+              {{ $small := $img.Resize "900x png" }}
+              <a href="{{ $main }}" target="_blank" rel="noopener"><img src="{{ $small.RelPermalink }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ .alt }}" loading="lazy"></a>
+            {{ else }}
+              <ol class="featured-steps">{{ range .steps }}<li>{{ . }}</li>{{ end }}</ol>
+            {{ end }}
           </div>
+          <h3 class="featured-title">{{ .title }}</h3>
+          <p class="featured-question">{{ .question }}</p>
+          <p>{{ .text }}</p>
+          <p class="featured-finding">{{ .finding }}</p>
+          <p class="pub-links">{{ range .links }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a> {{ end }}</p>
+        </article>
+        {{ end }}
+      </div>
+      <p class="home-more"><a href="{{ "publication/" | relURL }}">All publications</a></p>
+    </section>
 
-          <div class="sf-row">
-            <label for="sf-org" class="sf-label">Organisation <span class="sf-optional">(optional)</span></label>
-            <input id="sf-org" type="text" name="organisation" class="sf-input"
-              autocomplete="organization" placeholder="University, foundation, or company" />
-          </div>
-
-          <div class="sf-row">
-            <label for="sf-email" class="sf-label">Email <span aria-hidden="true">*</span></label>
-            <input id="sf-email" type="email" name="email" class="sf-input"
-              required autocomplete="email" placeholder="you@example.com" />
-          </div>
-
-          <div class="sf-row">
-            <label for="sf-type" class="sf-label">Type of interest</label>
-            <select id="sf-type" name="interest_type" class="sf-input sf-select">
-              <option value="">— Select —</option>
-              <option value="Individual donation">Individual donation</option>
-              <option value="Institutional or philanthropic grant">Institutional or philanthropic grant</option>
-              <option value="Sponsoring a specific research direction">Sponsoring a specific research direction</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-
-          <fieldset class="sf-row sf-fieldset">
-            <legend class="sf-label">Research direction(s) <span class="sf-optional">(optional)</span></legend>
-            <div class="sf-checkboxes">
-              <label class="sf-check-label">
-                <input type="checkbox" name="directions[]" value="Interpretability" class="sf-check" />
-                Interpretability
-              </label>
-              <label class="sf-check-label">
-                <input type="checkbox" name="directions[]" value="AI Safety and Alignment" class="sf-check" />
-                AI Safety and Alignment
-              </label>
-              <label class="sf-check-label">
-                <input type="checkbox" name="directions[]" value="Technical AI Governance" class="sf-check" />
-                Technical AI Governance
-              </label>
-              <label class="sf-check-label">
-                <input type="checkbox" name="directions[]" value="AI and Society" class="sf-check" />
-                AI and Society
-              </label>
+    <section class="home-block" aria-labelledby="home-news">
+      <h2 id="home-news" class="home-heading">Lab news</h2>
+      <div class="media-list">
+        {{ range first 6 site.Data.news }}
+        <div class="media-entry">
+          <span class="media-outlet" title="{{ .outlet }}">{{ .outlet }}</span>
+          <div class="media-body">
+            <div class="media-title">
+              {{- if .url -}}<a href="{{ .url | relURL }}">{{ .title }}</a>{{- else -}}{{ .title }}{{- end -}}
             </div>
-          </fieldset>
-
-          <div class="sf-row">
-            <label for="sf-message" class="sf-label">Message <span class="sf-optional">(optional)</span></label>
-            <textarea id="sf-message" name="message" class="sf-input sf-textarea" rows="4"
-              placeholder="Tell us a bit about your interest or any questions you have."></textarea>
+            <div class="media-date">{{ .date_display }}</div>
           </div>
+        </div>
+        {{ end }}
+      </div>
+      <p class="home-more"><a href="{{ "media/" | relURL }}">Press and media coverage</a></p>
+    </section>
 
-          <div class="sf-row sf-actions">
-            <button type="submit" class="sf-submit-btn">Send</button>
-          </div>
+    {{ $today := now.Format "2006-01-02" }}
+    {{ $upcoming := slice }}
+    {{ range site.Data.events }}
+      {{ if and (eq .status "upcoming") (ge .date $today) }}{{ $upcoming = $upcoming | append . }}{{ end }}
+    {{ end }}
+    <section class="home-block" aria-labelledby="home-seminars">
+      <h2 id="home-seminars" class="home-heading">Upcoming seminars</h2>
+      {{ if $upcoming }}
+        {{ range first 3 (sort $upcoming "date") }}
+          {{ partial "events/card.html" (dict "event" . "muted" false) }}
+        {{ end }}
+        <p class="home-more"><a href="{{ "event/" | relURL }}">All events</a></p>
+      {{ else }}
+        <p class="home-text">No seminars are scheduled at the moment. See <a href="{{ "event/" | relURL }}">past talks</a>, where you can also join the mailing list for future ones.</p>
+      {{ end }}
+    </section>
 
-          <div id="sf-success" class="sf-feedback sf-success" aria-live="polite" hidden>
-            Thank you. We will be in touch soon.
-          </div>
-          <div id="sf-error" class="sf-feedback sf-error" aria-live="polite" hidden>
-            Something went wrong. Please try again later.
-          </div>
+    <section class="home-block" aria-labelledby="home-join">
+      <h2 id="home-join" class="home-heading">Join us</h2>
+      <p class="home-text">We supervise DPhil students, host visiting researchers for 3 to 12 months, and take on projects with Oxford undergraduate and master's students. Open positions and current deadlines are listed together on one page.</p>
+      <p><a class="job-apply-btn" href="{{ "vacancies/" | relURL }}">See opportunities</a></p>
+    </section>
 
-        </form>
-      </div>{{/* .support-form-wrap */}}
+    <section id="support" class="home-block" aria-labelledby="home-support">
+      <h2 id="home-support" class="home-heading">Support our work</h2>
+      <p class="home-text">Independent research requires time, computing resources and the freedom to pursue difficult questions. Your support helps us fund researchers and students, run experiments and make our findings and tools publicly available.</p>
+      <p class="home-more"><a href="{{ "contact/" | relURL }}#cta-fund">How to support the Lab</a></p>
+    </section>
 
-    </div>{{/* .support-container */}}
-  </section>
-
-  <script>
-  (function () {
-    'use strict';
-
-    function tsgSupportToggle(btn) {
-      var wrap = document.getElementById('support-form-wrap');
-      var expanded = btn.getAttribute('aria-expanded') === 'true';
-      if (expanded) {
-        wrap.style.maxHeight = wrap.scrollHeight + 'px';
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            wrap.style.maxHeight = '0';
-            wrap.setAttribute('aria-hidden', 'true');
-          });
-        });
-        btn.setAttribute('aria-expanded', 'false');
-        btn.classList.remove('open');
-      } else {
-        wrap.setAttribute('aria-hidden', 'false');
-        wrap.style.maxHeight = wrap.scrollHeight + 'px';
-        btn.setAttribute('aria-expanded', 'true');
-        btn.classList.add('open');
-        wrap.addEventListener('transitionend', function onEnd() {
-          wrap.style.maxHeight = 'none';
-          wrap.removeEventListener('transitionend', onEnd);
-        });
-      }
-    }
-    window.tsgSupportToggle = tsgSupportToggle;
-
-    var form = document.getElementById('support-form');
-    if (form) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var data = new FormData(form);
-        var submitBtn = form.querySelector('.sf-submit-btn');
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending…';
-        fetch(form.action, {
-          method: 'POST',
-          body: data,
-          headers: { 'Accept': 'application/json' }
-        })
-        .then(function (res) {
-          if (res.ok) {
-            form.style.display = 'none';
-            document.getElementById('sf-success').hidden = false;
-          } else {
-            throw new Error('not ok');
-          }
-        })
-        .catch(function () {
-          document.getElementById('sf-error').hidden = false;
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Send';
-        });
-      });
-    }
-  }());
-  </script>
-
+  </div>
 {{- end -}}

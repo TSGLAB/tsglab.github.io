@@ -1,7 +1,7 @@
 ---
 title: "When AI Systems Learn During Deployment, Our Safety Evaluations Break"
 date: 2026-01-01
-authors:
+pub_authors:
   - "F. Barez"
 publication_types: ["article"]
 publication: "Preprint"

@@ -1,0 +1,16 @@
+{{/* Returns a map of publication byline → profile URL for everyone on the People page,
+     e.g. "T.-Y. Wu" → /author/tung-yu-tony-wu/. Extra spellings go in `pub_names`. */}}
+{{- $map := dict -}}
+{{- range where site.Pages "Section" "authors" -}}
+  {{- $p := . -}}
+  {{- if and .File .Params.first_name .Params.last_name -}}
+    {{- $initials := slice -}}
+    {{- range split .Params.first_name "-" -}}
+      {{- with . -}}{{- $initials = $initials | append (upper (substr . 0 1)) -}}{{- end -}}
+    {{- end -}}
+    {{- $names := slice (printf "%s. %s" (delimit $initials ".-") .Params.last_name) -}}
+    {{- range .Params.pub_names -}}{{- $names = $names | append . -}}{{- end -}}
+    {{- range $names -}}{{- $map = merge $map (dict . $p.RelPermalink) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $map -}}

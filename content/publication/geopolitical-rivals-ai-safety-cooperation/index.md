@@ -1,7 +1,7 @@
 ---
 title: "In Which Areas of Technical AI Safety Could Geopolitical Rivals Cooperate?"
 date: 2025-06-01
-authors:
+pub_authors:
   - "B. Bucknall"
   - "S. Siddiqui"
   - "L. Thurnherr"
@@ -13,6 +13,7 @@ authors:
 publication_types: ["paper-conference"]
 publication: "FAccT 2025"
 pub_type: "Conference"
+paper_url: "https://arxiv.org/abs/2504.12914"
 abstract: ""
 tags:
   - Technical AI Governance

@@ -1,7 +1,7 @@
 ---
 title: "Same Answer, Different Representations: Hidden Instability in VLMs"
 date: 2026-02-01
-authors:
+pub_authors:
   - "F. A. Wani"
   - "A. Suglia"
   - "R. Saxena"
@@ -12,6 +12,7 @@ authors:
 publication_types: ["paper-conference"]
 publication: "EMNLP 2026"
 pub_type: "Conference"
+paper_url: "https://arxiv.org/abs/2602.06652"
 abstract: ""
 tags:
   - Interpretability

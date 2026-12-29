@@ -1,0 +1,13 @@
+{{- define "main" -}}
+<div class="universal-wrapper">
+<article class="pub-page pub-single">
+  <h1 class="pub-single-title">{{ .Title }}</h1>
+  <p class="pub-single-authors">{{ partial "pub_authors.html" . }}</p>
+  <p class="pub-single-venue">{{ .Params.publication }}</p>
+  <p class="pub-links">{{ partial "pub_links.html" . }}</p>
+  {{ with .Params.abstract }}<p>{{ . | markdownify }}</p>{{ end }}
+  {{ .Content }}
+  <p><a href="{{ "publication/" | relURL }}">All publications</a></p>
+</article>
+</div>
+{{- end -}}

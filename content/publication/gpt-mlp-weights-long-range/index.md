@@ -1,7 +1,7 @@
 ---
 title: "What Does GPT Store in Its MLP Weights? A Case Study of Long-Range Dependencies"
 date: 2024-01-01
-authors:
+pub_authors:
   - "T. Clark"
   - "S. B. Cohen"
   - "F. Barez"

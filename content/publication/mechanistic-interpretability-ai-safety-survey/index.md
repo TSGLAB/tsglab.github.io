@@ -1,7 +1,7 @@
 ---
 title: "Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety"
 date: 2026-11-06
-authors:
+pub_authors:
   - "F. Barez"
   - "T.-Y. Wu"
   - "H. Batra"
@@ -32,6 +32,9 @@ authors:
 publication_types: ["article"]
 publication: "arXiv:2611.08438"
 pub_type: "Preprint"
+paper_url: "https://arxiv.org/abs/2611.08438"
+code_url: "https://github.com/TSGLAB/Interpretability_Survey_Safety"
+project_url: "https://tsglab.github.io/mechinterp-safety/"
 abstract: ""
 tags:
   - Interpretability

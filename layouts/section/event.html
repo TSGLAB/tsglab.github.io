@@ -30,7 +30,7 @@
       {{ $upcoming := slice }}
       {{ $past     := slice }}
       {{ range $inSection }}
-        {{ if eq .status "upcoming" }}
+        {{ if and (eq .status "upcoming") (ge .date (now.Format "2006-01-02")) }}
           {{ $upcoming = $upcoming | append . }}
         {{ else }}
           {{ $past = $past | append . }}

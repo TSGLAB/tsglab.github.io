@@ -1,7 +1,7 @@
 ---
 title: "Interpreting Learned Feedback Patterns in Large Language Models"
 date: 2024-12-01
-authors:
+pub_authors:
   - "L. Marks*"
   - "A. Abdullah*"
   - "C. Neo"
@@ -12,6 +12,8 @@ authors:
 publication_types: ["paper-conference"]
 publication: "NeurIPS 2024"
 pub_type: "Conference"
+paper_url: "https://arxiv.org/abs/2310.08164"
+code_url: "https://github.com/apartresearch/Interpreting-Learned-Feedback-Patterns"
 abstract: ""
 tags:
   - Interpretability

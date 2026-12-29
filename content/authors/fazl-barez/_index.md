@@ -33,7 +33,7 @@ social:
     link: https://github.com/fbarez
   - icon: google-scholar
     icon_pack: ai
-    link: https://scholar.google.com/citations?user=fbarez
+    link: https://scholar.google.com/citations?user=EAjpNIMAAAAJ
 
 highlight_name: true
 

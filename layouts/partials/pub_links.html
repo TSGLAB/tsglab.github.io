@@ -1,0 +1,7 @@
+{{- $paper := .Params.paper_url -}}
+{{- with $paper -}}
+  <a href="{{ . }}" target="_blank" rel="noopener">Paper</a>
+  {{- if in . "arxiv.org/abs/" }} <a href="{{ replace . "/abs/" "/pdf/" }}" target="_blank" rel="noopener">PDF</a>{{ end -}}
+{{- end -}}
+{{- with .Params.code_url }} <a href="{{ . }}" target="_blank" rel="noopener">Code</a>{{ end -}}
+{{- with .Params.project_url }} <a href="{{ . }}" target="_blank" rel="noopener">Project page</a>{{ end -}}

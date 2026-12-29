@@ -59,13 +59,23 @@
     {{ $q := querify "action" "TEMPLATE" "text" (printf "TSG Lab talk: %s" $e.title) "dates" (printf "%s/%s" $e.gcal_start $e.gcal_end) "details" $details "location" ($e.location | default "") }}
     {{ $gcal = printf "https://calendar.google.com/calendar/render?%s" $q }}
   {{ end }}
-  {{ if or $e.zoom_url $gcal }}
+  {{/* Meeting links show for upcoming events only. Past events can carry
+       `recording_url` and `slides_url` instead. */}}
+  {{ $join := "" }}
+  {{ if not $muted }}{{ $join = $e.zoom_url }}{{ end }}
+  {{ if or $join $gcal $e.recording_url $e.slides_url }}
     <div class="evt-join">
-      {{ with $e.zoom_url }}
+      {{ with $join }}
         <a class="evt-join-link" href="{{ . }}" target="_blank" rel="noopener">Join (Google Meet)</a>
       {{ end }}
       {{ with $gcal }}
         <a class="evt-join-link" href="{{ . | safeURL }}" target="_blank" rel="noopener">Add to Google Calendar</a>
+      {{ end }}
+      {{ with $e.recording_url }}
+        <a class="evt-join-link" href="{{ . }}" target="_blank" rel="noopener">Recording</a>
+      {{ end }}
+      {{ with $e.slides_url }}
+        <a class="evt-join-link" href="{{ . }}" target="_blank" rel="noopener">Slides</a>
       {{ end }}
     </div>
   {{ end }}

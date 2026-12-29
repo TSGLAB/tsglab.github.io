@@ -1,0 +1,17 @@
+{{- $job := .job -}}
+<div class="job-card"{{ if .open }} data-closes="{{ $job.closes }}"{{ end }}>
+  <div class="job-card-header">
+    <span class="job-status-badge{{ if not .open }} job-status-closed{{ end }}">{{ if .open }}Now Open{{ else }}Closed{{ end }}</span>
+    <h3 class="job-title">{{ $job.title }}</h3>
+  </div>
+  <div class="job-meta-grid">
+    {{ range $job.details }}
+    <div class="job-meta-item">
+      <span class="job-meta-label">{{ .label }}</span>
+      <span class="job-meta-value">{{ .value | markdownify }}</span>
+    </div>
+    {{ end }}
+  </div>
+  <div class="job-description">{{ $job.description | markdownify }}</div>
+  {{ if .open }}{{ with $job.apply_url }}<a class="job-apply-btn" href="{{ . }}" target="_blank" rel="noopener">Apply</a>{{ end }}{{ end }}
+</div>

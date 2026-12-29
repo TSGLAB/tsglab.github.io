@@ -1,7 +1,7 @@
 ---
 title: "Plan B: Training LLMs to Fail Less Severely"
 date: 2025-01-01
-authors:
+pub_authors:
   - "J. Stastny"
   - "N. Warncke"
   - "D. Xu"
