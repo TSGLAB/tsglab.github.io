@@ -5,7 +5,7 @@ last_name: Zhao
 superuser: false
 role: PhD Student
 institute: 'Edinburgh, ELLIS, w/ Pasquale Minervini'
-institute_rank: 2
+institute_rank: 4
 organizations:
   - name: University of Edinburgh
     url: ''

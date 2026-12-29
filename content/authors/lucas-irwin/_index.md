@@ -5,11 +5,11 @@ last_name: Irwin
 superuser: false
 role: Former Visitor/Affiliate
 former_position: Visitor/Affiliate
-destination: "PhD Student at the University of Oxford, supervised by Michael Osborne & Philip Torr"
+destination: "PhD Student at the University of Oxford, supervised by Maike Osborne & Philip Torr"
 organizations:
   - name: "University of Oxford"
     url: ''
-bio: "Former Visitor/Affiliate at TSG Lab, University of Oxford. Now: PhD Student at the University of Oxford, supervised by Michael Osborne & Philip Torr."
+bio: "Former Visitor/Affiliate at TSG Lab, University of Oxford. Now: PhD Student at the University of Oxford, supervised by Maike Osborne & Philip Torr."
 social:
   - icon: envelope
     icon_pack: fas
@@ -21,4 +21,4 @@ highlight_name: true
 user_groups:
   - Alumni
 ---
-Former Visitor/Affiliate at TSG Lab, University of Oxford. Now: PhD Student at the University of Oxford, supervised by Michael Osborne & Philip Torr.
+Former Visitor/Affiliate at TSG Lab, University of Oxford. Now: PhD Student at the University of Oxford, supervised by Maike Osborne & Philip Torr.

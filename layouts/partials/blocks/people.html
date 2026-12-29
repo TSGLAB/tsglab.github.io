@@ -8,8 +8,9 @@
   {{ range $block.content.user_groups }}
   {{ $query := where (where site.Pages "Section" "authors") ".Params.user_groups" "intersect" (slice .) }}
   {{/* Sort key: institute_rank (default 9, so anyone without one just falls back to
-       first-name order) prefixed onto first_name, so e.g. Oxford (rank 1) lists before
-       ELLIS (rank 2) within a group, alphabetical within each rank. An optional
+       first-name order) prefixed onto first_name, alphabetical within each rank.
+       Graduate Students: 1 = Oxford, sole advisor; 2 = outside Oxford, sole advisor;
+       3 = co-advised, Oxford; 4 = co-advised, outside Oxford. An optional
        `list_order` param overrides the first-name part for manual placement within
        a rank, without touching the real first_name (used elsewhere, e.g. sorting). */}}
   {{ $ranked := slice }}

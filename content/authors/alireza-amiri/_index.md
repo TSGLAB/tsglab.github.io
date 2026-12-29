@@ -5,8 +5,7 @@ last_name: Amiri
 superuser: false
 role: PhD Student
 institute: 'Oxford, w/ Varun Kanade & Jiarui Gan'
-institute_rank: 1
-list_order: 'Zz-Alireza' # keeps him after Yawen within the Oxford (rank 1) group
+institute_rank: 3
 organizations:
   - name: TSG Lab, University of Oxford
     url: ''

@@ -5,7 +5,7 @@ last_name: Kempf
 superuser: false
 role: PhD Student
 institute: 'Freiburg, ELLIS, w/ Thomas Brox'
-institute_rank: 2
+institute_rank: 4
 organizations:
   - name: University of Freiburg
     url: ''

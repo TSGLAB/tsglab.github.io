@@ -5,7 +5,7 @@ last_name: Horter
 superuser: false
 role: PhD Student
 institute: 'Oxford, w/ Niki Trigoni & Andrew Markham'
-institute_rank: 1
+institute_rank: 3
 organizations:
   - name: TSG Lab, University of Oxford
     url: ''

@@ -21,5 +21,4 @@ highlight_name: true
 user_groups:
   - Graduate Students
 ---
-PhD Student at TSG Lab, University of Oxford,
-co-supervised with Michael Osborne.
+PhD Student at TSG Lab, University of Oxford.
