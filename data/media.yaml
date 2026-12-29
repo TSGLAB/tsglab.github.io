@@ -1,5 +1,61 @@
 # Press coverage, interviews and public commentary featuring TSG Lab researchers.
 # Newest first. `url` is optional: entries without one render unlinked.
+# `news_box: false` keeps an entry off the landing page news box.
+
+- outlet: "La Tercera"
+  title: "Fazl Barez: “Existe la percepción generalizada de que EE.UU. sigue llevando una ligera ventaja en la carrera por la IA”"
+  date_display: "15 November 2026"
+  url: "https://www.latercera.com/mundo/noticia/fazl-barez-existe-la-percepcion-generalizada-de-que-eeuu-sigue-llevando-una-ligera-ventaja-en-la-carrera-por-la-ia/"
+  note: "Interview with Fazl Barez on the US–China AI race (in Spanish)"
+  news_box: false
+
+- outlet: "Nature"
+  title: "This AI ‘mechanic’ can peer inside the black box of other neural networks"
+  date_display: "13 November 2026"
+  url: "https://www.nature.com/articles/d41586-026-03679-8"
+  note: "Fazl Barez on automating interpretability"
+  news_box: false
+
+- outlet: "Newsweek"
+  title: "The Push for AI Sovereignty"
+  date_display: "6 November 2026"
+  url: "https://www.newsweek.com/businesses-ai-sovereignty-private-infrastructure-control-12672643"
+  note: "Fazl Barez on control of private AI infrastructure"
+  news_box: false
+
+- outlet: "The Economist"
+  title: "AI models can tinker with one another’s brains"
+  date_display: "4 November 2026"
+  url: "https://www.economist.com/science-and-technology/2026/11/04/ai-models-can-tinker-with-one-anothers-brains"
+  note: "Featuring Fazl Barez"
+  news_box: false
+
+- outlet: "Al Jazeera"
+  title: "AI’s ‘opportunity divide’ could deepen global inequality, UN official warns"
+  date_display: "25 October 2026"
+  url: "https://www.aljazeera.com/news/2026/10/25/ais-opportunity-divide-could-deepen-global-inequality-un-official-warns"
+  note: "Fazl Barez on AI and jobs"
+  news_box: false
+
+- outlet: "Al Jazeera"
+  title: "The chatbot murder guide: AI’s struggle between privacy, reporting violence"
+  date_display: "17 October 2026"
+  url: "https://www.aljazeera.com/news/2026/10/17/the-chatbot-murder-guide-ais-struggle-between-privacy-reporting-violence"
+  note: "Featuring Fazl Barez"
+  news_box: false
+
+- outlet: "Al Jazeera English"
+  title: "The World of AI"
+  date_display: "1 October 2026"
+  note: "Live television interview with Fazl Barez on AI risks, control and governance"
+  news_box: false
+
+- outlet: "Science Media Centre"
+  title: "Expert reaction to news that OpenAI has halted roll-out of new model over safety concerns"
+  date_display: "29 September 2026"
+  url: "https://www.sciencemediacentre.org/expert-reaction-to-news-that-open-ai-has-halted-roll-out-of-new-model-over-safety-concerns/"
+  note: "Comment by Fazl Barez"
+  news_box: false
 
 - outlet: "Oxford"
   title: "Expert comment: Flying blind into the AI age"
@@ -10,11 +66,39 @@
   # direct request and via archive.org), so the exact headline/standfirst
   # wasn't verifiable. Confirm wording matches the published piece.
 
+- outlet: "Deutsche Welle"
+  title: "When AI doesn’t listen: the growing alignment problem"
+  date_display: "September 2026"
+  url: "https://www.youtube.com/watch?v=Rm524_-FpqQ"
+  note: "Television interview with Fazl Barez on AI control and governance"
+  news_box: false
+
+- outlet: "CNN-News18"
+  title: "Plain Speak"
+  date_display: "September 2026"
+  url: "https://www.youtube.com/watch?v=5_2qYli7Evc"
+  note: "Television interview with Fazl Barez on AI control and frontier AI risks"
+  news_box: false
+
+- outlet: "IBM Think"
+  title: "What it would take to slow frontier AI"
+  date_display: "17 September 2026"
+  url: "https://www.ibm.com/think/news/frontier-ai-slowdown-what-it-would-take"
+  note: "Fazl Barez on what a slowdown would involve"
+  news_box: false
+
 - outlet: "France24"
   title: "Libérées, délivrées : des IA hors de tout contrôle ?"
   date_display: "10 September 2026"
   url: "https://www.france24.com/fr/%C3%A9co-tech/20260910-intelligence-artificielle-controle-anthropic-claude-openai-menace-humanite-ethique"
   note: "Fazl Barez on AI control and existential risk"
+
+- outlet: "The Guardian"
+  title: "‘We’re plausibly close to crossing the line’: are warnings of uncontrollable AI coming true?"
+  date_display: "5 September 2026"
+  url: "https://www.theguardian.com/technology/2026/sep/05/uncontrollable-ai-artificial-general-intelligence-warnings"
+  note: "Robert Trager on recursive self-improvement"
+  news_box: false
 
 - outlet: "Sky News"
   title: "Morning Show"

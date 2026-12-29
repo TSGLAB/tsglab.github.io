@@ -34,6 +34,7 @@
       <div class="news-list">
         {{/* Shows 4 without scrolling; the rest scroll into view within the same box. */}}
         {{ range $recentMedia }}
+        {{ if ne .news_box false }}
           <div class="media-entry">
             <span class="media-outlet" title="{{ .outlet }}">{{ .outlet }}</span>
             <div class="media-body">
@@ -47,6 +48,7 @@
               <div class="media-date">{{ .date_display }}{{ with .note }} &middot; {{ . }}{{ end }}</div>
             </div>
           </div>
+        {{ end }}
         {{ end }}
       </div>
     </div>
