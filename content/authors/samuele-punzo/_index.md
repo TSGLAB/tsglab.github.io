@@ -8,7 +8,13 @@ organizations:
   - name: TSG Lab, University of Oxford
     url: ''
 bio: Research Assistant at TSG Lab, University of Oxford.
-social: []
+social:
+  - icon: envelope
+    icon_pack: fas
+    link: 'mailto:samuelepunzo@gmail.com'
+  - icon: globe
+    icon_pack: fas
+    link: 'https://samuelepunzo.github.io/'
 highlight_name: true
 user_groups:
   - Research Assistants
