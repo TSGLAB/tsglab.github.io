@@ -2231,3 +2231,6 @@ a.pub-member { text-decoration: none; &:hover { text-decoration: underline; } }
   .hero-links { justify-content: center; }
   .pub-entry .pub-links { padding-left: 0; }
 }
+
+// ── Links in running text (Research, Teaching) ────────────────────────────────
+.wg-markdown p a, .wg-markdown li a { text-decoration: underline; text-underline-offset: 3px; }
