@@ -1,95 +1,25 @@
 {{- define "main" -}}
-  {{/* Root homepage only (kind=home with type:landing); other landing pages are unaffected.
-       Order: introduction (hero block, content/_index.md), research questions, selected
-       research, lab news, seminars, join us, support. */}}
   {{ partial "landing_page.html" . }}
 
-  <div class="container home-container">
+  {{/* ── Support Our Research ────────────────────────────────────────────── */}}
+  {{/* This file is landing/index.html—used ONLY for the root homepage     */}}
+  {{/* (kind=home with type:landing). It does not affect other landing pages. */}}
+  <section id="support" class="support-section home-section">
+    <div class="container support-container">
 
-    <section class="home-block" aria-labelledby="home-questions">
-      <h2 id="home-questions" class="home-heading">Our research questions</h2>
-      <div class="question-grid">
-        {{ range site.Data.questions }}
-        <a class="question-card" href="{{ "research/" | relURL }}#{{ .anchor }}">
-          <span class="question-text">{{ .question }}</span>
-          <span class="question-area">{{ .area }}</span>
-        </a>
-        {{ end }}
+      <h2 class="support-heading">Support Our Work</h2>
+
+      <p class="support-body">
+        Independent research requires time, computing resources and the freedom to pursue
+        difficult questions. Your support helps us fund researchers and students, run
+        experiments and make our findings and tools publicly available.
+      </p>
+
+      <div class="support-btn-row">
+        <a class="support-toggle-btn" href="{{ "contact/" | relURL }}#cta-fund">Submit a support enquiry</a>
       </div>
-    </section>
 
-    <section class="home-block" aria-labelledby="home-featured">
-      <h2 id="home-featured" class="home-heading">Selected research</h2>
-      <div class="featured-grid">
-        {{ range site.Data.featured }}
-        <article class="featured-card">
-          {{ $main := (index .links 0).url }}
-          <div class="featured-figure">
-            {{ if .image }}
-              {{ $img := resources.Get (printf "media/featured/%s" .image) }}
-              {{ $small := $img.Resize "900x png" }}
-              <a href="{{ $main }}" target="_blank" rel="noopener"><img src="{{ $small.RelPermalink }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ .alt }}" loading="lazy"></a>
-            {{ else }}
-              <ol class="featured-steps">{{ range .steps }}<li>{{ . }}</li>{{ end }}</ol>
-            {{ end }}
-          </div>
-          <h3 class="featured-title">{{ .title }}</h3>
-          <p class="featured-question">{{ .question }}</p>
-          <p>{{ .text }}</p>
-          <p class="featured-finding">{{ .finding }}</p>
-          <p class="pub-links">{{ range .links }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a> {{ end }}</p>
-        </article>
-        {{ end }}
-      </div>
-      <p class="home-more"><a href="{{ "publication/" | relURL }}">All publications</a></p>
-    </section>
+    </div>{{/* .support-container */}}
+  </section>
 
-    <section class="home-block" aria-labelledby="home-news">
-      <h2 id="home-news" class="home-heading">Lab news</h2>
-      <div class="media-list">
-        {{ range first 6 site.Data.news }}
-        <div class="media-entry">
-          <span class="media-outlet" title="{{ .outlet }}">{{ .outlet }}</span>
-          <div class="media-body">
-            <div class="media-title">
-              {{- if .url -}}<a href="{{ .url | relURL }}">{{ .title }}</a>{{- else -}}{{ .title }}{{- end -}}
-            </div>
-            <div class="media-date">{{ .date_display }}</div>
-          </div>
-        </div>
-        {{ end }}
-      </div>
-      <p class="home-more"><a href="{{ "media/" | relURL }}">Press and media coverage</a></p>
-    </section>
-
-    {{ $today := now.Format "2006-01-02" }}
-    {{ $upcoming := slice }}
-    {{ range site.Data.events }}
-      {{ if and (eq .status "upcoming") (ge .date $today) }}{{ $upcoming = $upcoming | append . }}{{ end }}
-    {{ end }}
-    <section class="home-block" aria-labelledby="home-seminars">
-      <h2 id="home-seminars" class="home-heading">Upcoming seminars</h2>
-      {{ if $upcoming }}
-        {{ range first 3 (sort $upcoming "date") }}
-          {{ partial "events/card.html" (dict "event" . "muted" false) }}
-        {{ end }}
-        <p class="home-more"><a href="{{ "event/" | relURL }}">All events</a></p>
-      {{ else }}
-        <p class="home-text">No seminars are scheduled at the moment. See <a href="{{ "event/" | relURL }}">past talks</a>, where you can also join the mailing list for future ones.</p>
-      {{ end }}
-    </section>
-
-    <section class="home-block" aria-labelledby="home-join">
-      <h2 id="home-join" class="home-heading">Join us</h2>
-      <p class="home-text">We supervise DPhil students, host visiting researchers for 3 to 12 months, and take on projects with Oxford undergraduate and master's students. Open positions and current deadlines are listed together on one page.</p>
-      <p><a class="job-apply-btn" href="{{ "vacancies/" | relURL }}">See opportunities</a></p>
-    </section>
-
-    <section id="support" class="home-block" aria-labelledby="home-support">
-      <h2 id="home-support" class="home-heading">Support our work</h2>
-      <p class="home-text">Independent research requires time, computing resources and the freedom to pursue difficult questions. Your support helps us fund researchers and students, run experiments and make our findings and tools publicly available.</p>
-      <p class="home-more"><a href="{{ "contact/" | relURL }}#cta-fund">How to support the Lab</a></p>
-    </section>
-
-  </div>
 {{- end -}}

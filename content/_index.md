@@ -12,16 +12,10 @@ sections:
       design:
         flip: true
       text: |
-        **How much do we really understand about the AI systems we are building? And how can we govern systems whose behaviour we cannot reliably explain or predict?**
+        Neural networks can make predictions about complex systems, sometimes with striking accuracy, while leaving us unable to explain what they have learned. If we come to rely on them more and more, we need to ask what kind of understanding we are gaining by studying them—and what we may lose through this lack of understanding.
 
-        At TSG Lab, we study how neural networks learn, how they represent and use information, and why they sometimes behave in unexpected ways. We develop methods to understand, evaluate and control these systems, and investigate how the resulting evidence can inform decisions about their development and deployment.
+        At TSG Lab, we study how these models work, how to test them, and how people can remain in control as they are given more responsibility. Understanding AI systems is a scientific question in its own right. It also matters for deciding when an AI system can be trusted and how it can be governed.
 
-        We are based in the Department of Engineering Science at the University of Oxford and are part of the Oxford Martin AI Governance Initiative.
-      links:
-        - label: Explore our research
-          url: research/
-        - label: Meet the team
-          url: people/
-        - label: Join us
-          url: vacancies/
+        The Lab is based in the Department of Engineering Science at the University of Oxford. We are also part of the Oxford Martin AI Governance Initiative.
+
 ---

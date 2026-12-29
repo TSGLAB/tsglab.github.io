@@ -839,6 +839,62 @@ $pill-active: #C9B99A;   // active filter pill fill (warm tan)
   }
 }
 
+// ── Recent News (inline in the hero text column, under the intro paragraphs) ────
+// Compact by design: it shares a fixed height budget with the hero image (see
+// .hero-text-col) so Support Our Work never moves. Only .hero-text-col scrolls—
+// keep this list's own overflow unset so there's a single scroll region, not two.
+.news-inline {
+  margin-top: 1rem;
+  text-align: left; // hero column is centered on mobile; keep the news list readable
+}
+
+.news-heading {
+  font-family: 'Chivo Mono', monospace !important;
+  font-weight: 700;
+  font-size: 1rem;
+  color: $black;
+  margin-bottom: 0.5rem;
+  border-bottom: none !important;
+}
+
+// Fixed-size scroll box—like the "New News" list on fazlbarez.com: title and
+// intro paragraphs above are never affected, only this list scrolls in place.
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 190px; // ~4 entries visible; the rest scroll into view
+  overflow-y: auto;
+  padding-right: 0.5rem;
+
+  // Scrolls on wheel/trackpad/drag as normal—just no visible bar, so it
+  // doesn't collide with the site's global green scrollbar-thumb styling.
+  scrollbar-width: none;      // Firefox
+  -ms-overflow-style: none;   // legacy Edge
+
+  &::-webkit-scrollbar { width: 0; height: 0; }
+}
+
+// Tighter variants of the shared .media-entry/.media-title/etc. styling
+// (used as-is on /media/); scoped to .news-inline so the Media page is untouched.
+.news-inline .media-entry {
+  grid-template-columns: 100px 1fr;
+}
+
+.news-inline .media-outlet {
+  font-size: 0.56rem;
+  padding: 2px 6px;
+}
+
+.news-inline .media-title {
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.news-inline .media-date {
+  font-size: 0.68rem;
+}
+
 // ── Support Our Research section ───────────────────────────────────────────────
 .support-section {
   padding: 0.75rem 0 4rem !important;
@@ -864,6 +920,8 @@ $pill-active: #C9B99A;   // active filter pill fill (warm tan)
 
 // Toggle button—solid, matches the site's standard CTA styling for visibility
 .support-toggle-btn {
+  display: inline-block;
+  text-decoration: none;
   font-family: 'Chivo Mono', monospace;
   font-size: 0.75rem;
   font-weight: 700;
@@ -2122,91 +2180,6 @@ html {
   .contact-page { max-width: 100%; }
 }
 
-// ── Homepage sections ─────────────────────────────────────────────────────────
-.hero-lead { font-size: 1rem; line-height: 1.55; p { margin-bottom: 0.85rem; } strong { color: $black; } }
-
-.hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.5rem;
-  margin: 1.25rem 0 1rem;
-
-  a {
-    font-family: 'Chivo Mono', monospace;
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: $black;
-    border-bottom: 2px solid $green;
-    padding-bottom: 2px;
-    text-decoration: none;
-    &:hover { background: $green; }
-  }
-}
-
-.home-container { max-width: 1080px !important; margin-left: 0 !important; padding-bottom: 3rem; }
-.home-block { padding-top: 3rem; }
-.home-heading {
-  font-family: 'Chivo Mono', monospace !important;
-  font-weight: 700;
-  font-size: 1.4rem;
-  color: $black;
-  margin: 0 0 1.25rem;
-  border-bottom: none !important;
-}
-.home-text { max-width: 640px; color: $mid; line-height: 1.65; }
-.home-text a, .home-more a { color: $black; text-decoration: underline; text-underline-offset: 3px; }
-.home-more { margin: 1.25rem 0 0; font-size: 0.9rem; }
-
-.question-grid, .featured-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-.question-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 1.1rem 1.25rem;
-  background: rgba(255,255,255,0.5);
-  border-radius: 3px;
-  color: $black;
-  text-decoration: none;
-  &:hover { background: $white; color: $black; text-decoration: none; }
-}
-.question-text { font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
-.question-area { font-size: 0.85rem; color: $mid; }
-
-.featured-grid { gap: 2.25rem 1.5rem; }
-.featured-card {
-  p { font-size: 0.9rem; color: $mid; line-height: 1.55; margin-bottom: 0.5rem; }
-  .featured-question { color: $black; font-size: 0.98rem; }
-}
-.featured-figure {
-  background: $white;
-  border-radius: 3px;
-  height: 210px;
-  padding: 0.75rem;
-  margin-bottom: 0.9rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  a { display: block; height: 100%; width: 100%; }
-  img { width: 100%; height: 100%; object-fit: contain; margin: 0; }
-}
-.featured-steps {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 0;
-  margin: 0;
-  padding: 0;
-  li { font-family: 'Chivo Mono', monospace; font-size: 0.75rem; font-weight: 700; margin: 0; }
-  li + li::before { content: '\2192'; margin: 0 0.45rem; color: $mid; }
-}
-.featured-title { font-family: 'Chivo', sans-serif !important; font-size: 1.05rem; font-weight: 700; color: $black; margin: 0 0 0.2rem; }
-
 // ── Publication links and single pages ────────────────────────────────────────
 a.pub-title-text, .media-title a { color: $black; &:hover { text-decoration: underline; } }
 a.pub-member { text-decoration: none; &:hover { text-decoration: underline; } }
@@ -2227,8 +2200,6 @@ a.pub-member { text-decoration: none; &:hover { text-decoration: underline; } }
 .job-card + .job-card { margin-top: 1rem; }
 
 @media (max-width: 768px) {
-  .question-grid, .featured-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-links { justify-content: center; }
   .pub-entry .pub-links { padding-left: 0; }
 }
 
